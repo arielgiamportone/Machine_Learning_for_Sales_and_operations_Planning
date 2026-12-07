@@ -1,31 +1,100 @@
-# Sales and Operations Planning (S&OP) con Machine Learning
+<p align="center"><img src="assets/banner.webp" alt="Machine learning for sales and operations planning (S&OP)" width="100%"></p>
 
-*Giamportone, Ariel Lujan*
-*ALG Data&Engineering Solutions*
+<p align="center"><img src="https://img.shields.io/badge/-Learning%20project%202024-0b1120?style=flat-square" alt="Learning project 2024"> <img src="https://img.shields.io/badge/license-MIT-22d3ee?style=flat-square&labelColor=0b1120" alt="License"></p>
+<p align="center"><a href="#english">English</a> · <a href="#español">Español</a></p>
 
-Este proyecto utiliza Sales and Operations Planning (S&OP) junto con técnicas de Machine Learning para mejorar la planificación y la toma de decisiones en la cadena de suministro. En este README, se proporciona una visión general de S&OP, seguida de una descripción detallada de cómo se ha implementado el proyecto, incluyendo la teoría, los datos utilizados y el modelado de Machine Learning.
+## English
 
-## Sales and Operations Planning (S&OP)
-¿Qué es S&OP?
-Sales and Operations Planning (S&OP) es un proceso empresarial que integra la planificación de ventas y operaciones para asegurar que los planes de la empresa estén alineados con los objetivos estratégicos. El proceso involucra la colaboración entre diferentes funciones de la empresa, como ventas, operaciones, finanzas y marketing, para desarrollar un plan de producción factible que satisfaga la demanda del mercado.
+# Machine learning for sales and operations planning (S&OP)
 
-## Objetivos de S&OP
-Los principales objetivos de S&OP incluyen:
+> **Learning project (2024).** Kept as a record of how I learned. It is not maintained; see my [current work](https://arielgiamportone.github.io/en/).
 
-Equilibrar la oferta y la demanda.
-Maximizar la utilización de recursos.
-Minimizar los costos operativos.
-Mejorar la eficiencia y la rentabilidad de la cadena de suministro.
-Implementación del Proyecto
+A teaching exercise that combines S&OP with demand forecasting on simulated monthly data. It builds an initial production plan against capacity and starting inventory, then fits and compares several regression models to forecast demand. With only 12 random data points, all models score a negative R² on the test set.
 
-## Datos Utilizados
-Para este proyecto, se utilizaron datos simulados que representan la demanda histórica y la capacidad de producción de una empresa a lo largo del tiempo. Los datos incluyen información mensual sobre la demanda pronosticada y la capacidad de producción.
+### What it does
 
-## Modelado de Machine Learning
-Se implementó un modelo de regresión lineal utilizando la biblioteca scikit-learn para predecir la demanda futura en función de los datos históricos de demanda. El modelo fue entrenado utilizando los datos de demanda histórica y evaluado utilizando métricas como el Error Cuadrático Medio (MSE) y el Coeficiente de Determinación (R²).
+- Generation of synthetic demand, capacity and starting inventory (random numbers, Faker)
+- Net demand and capacity-constrained production plan with shortage messages
+- Comparison of linear regression, decision tree, random forest, SVR, gradient boosting and MLP (MSE, R²)
+- Feature scaling, cross-validation plot and a 10% safety-stock production plan
 
-## Resultados
-El modelo de regresión lineal mostró un buen rendimiento en la predicción de la demanda futura, con un MSE bajo y un alto R². Estos resultados indican que el modelo es capaz de capturar las tendencias y patrones en los datos de demanda histórica y hacer predicciones precisas sobre la demanda futura.
+### Results
 
-## Conclusiones
-La integración de S&OP con técnicas de Machine Learning proporciona una poderosa herramienta para mejorar la planificación y la toma de decisiones en la cadena de suministro. Al utilizar datos históricos y modelos predictivos, las empresas pueden optimizar la asignación de recursos, minimizar los costos operativos y mejorar la eficiencia de la cadena de suministro.
+- Linear regression: MSE 7,726,744, R² -2.362
+- Random forest (best of the six): MSE 5,443,790, R² -1.368
+- Second notebook, linear regression: MSE 19,297, R² -0.7581
+- Adjusted 3-month plan 'Demanda Total: 1,055' vs capacity 339 -> exceeds capacity
+
+<p align="center"><img src="assets/figure.webp" alt="Simulated forecast demand vs production capacity (notebook figure, synthetic data)." width="80%"></p>
+
+<p align="center"><sub>Simulated forecast demand vs production capacity (notebook figure, synthetic data).</sub></p>
+
+### Data
+
+Synthetic data generated in the notebook (demand_forecast.csv, production_capacity.csv, starting_inventory.txt)
+
+### Stack
+
+`pandas` · `numpy` · `matplotlib` · `seaborn` · `faker` · `scikit-learn`
+
+### Run it
+
+```bash
+pip install pandas numpy matplotlib seaborn faker scikit-learn
+jupyter notebook planteos_SOP_SCM.ipynb
+jupyter notebook SOP_DSC_LinearRegression.ipynb
+```
+
+### Notes and limitations
+
+Synthetic random data with no real pattern, so the models cannot learn anything (all R² values are negative). The README claims 'un MSE bajo y un alto R²', which contradicts the notebook outputs.
+
+## Español
+
+# Machine learning para la planificación de ventas y operaciones (S&OP)
+
+> **Proyecto de aprendizaje (2024).** Lo conservo como registro de cómo aprendí. No se mantiene; mi [trabajo actual](https://arielgiamportone.github.io/) está en el portfolio.
+
+Ejercicio didáctico que combina S&OP con la previsión de demanda sobre datos mensuales simulados. Construye un plan de producción inicial frente a la capacidad y el inventario inicial, y después ajusta y compara varios modelos de regresión para prever la demanda. Con solo 12 puntos aleatorios, todos los modelos obtienen un R² negativo en el conjunto de prueba.
+
+### Qué hace
+
+- Generación de demanda, capacidad e inventario inicial sintéticos (números aleatorios, Faker)
+- Demanda neta y plan de producción limitado por capacidad, con avisos de escasez
+- Comparación de regresión lineal, árbol de decisión, random forest, SVR, gradient boosting y MLP (MSE, R²)
+- Escalado de variables, gráfico de validación cruzada y plan de producción con un 10 % de stock de seguridad
+
+### Resultados
+
+- Regresión lineal: MSE 7.726.744; R² -2,362
+- Random forest (el mejor de los seis): MSE 5.443.790; R² -1,368
+- Segundo cuaderno, regresión lineal: MSE 19.297; R² -0,7581
+- Plan ajustado a 3 meses «Demanda Total: 1.055» frente a capacidad 339 -> la supera
+
+<p align="center"><img src="assets/figure.webp" alt="Demanda pronosticada frente a capacidad de producción (figura del notebook, datos simulados)." width="80%"></p>
+
+<p align="center"><sub>Demanda pronosticada frente a capacidad de producción (figura del notebook, datos simulados).</sub></p>
+
+### Datos
+
+Datos sintéticos generados en el notebook (demand_forecast.csv, production_capacity.csv, starting_inventory.txt)
+
+### Tecnologías
+
+`pandas` · `numpy` · `matplotlib` · `seaborn` · `faker` · `scikit-learn`
+
+### Cómo ejecutarlo
+
+```bash
+pip install pandas numpy matplotlib seaborn faker scikit-learn
+jupyter notebook planteos_SOP_SCM.ipynb
+jupyter notebook SOP_DSC_LinearRegression.ipynb
+```
+
+### Notas y limitaciones
+
+Datos sintéticos aleatorios sin patrón real, así que los modelos no pueden aprender nada (todos los R² son negativos). El README afirma «un MSE bajo y un alto R²», lo que contradice las salidas de los cuadernos.
+
+---
+
+<p align="center"><sub>Ariel Luján Giamportone · <a href="https://arielgiamportone.github.io">arielgiamportone.github.io</a> · MIT</sub></p>
